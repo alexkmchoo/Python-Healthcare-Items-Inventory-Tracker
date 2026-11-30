@@ -61,6 +61,26 @@ class MedicalInventory:
 # print(gloves.is_low_stock())
 # # This should print out False because 20 = 20, meaning we we are at the threshold, we need to restock
 
+def get_quantity(item):
+    return item.quantity
+    # gets the quantity of the items, so I can call it in my low stock finder function
+
+def low_stock_finder(items):
+    # making a function here to support my summarizer of running totals
+    low = {}
+    # created a dict called low
+    for item in items.values():
+        if item.category not in low:
+            low[item.category] = []
+            # if its not in low, we set it equal to list
+        if item.is_low_stock():
+            low[item.category].append(item)
+            # if its considered low stock, we add it to our low dict
+    for group in low.values():
+        group.sort(key = get_quantity)
+    return low
+
+
 
 # Use this docstring as the model for the ones you write below: what the function does, what it takes, and what it returns.
 def read_batch_file(filepath):
@@ -97,6 +117,7 @@ def validate_line(line):
         # if there isn't a name, we return false
     if command == "SEARCH":
         return True, (command, name, None, None)
+        # decided None, None instead of "", "" so it shows there is No data
         # included this so the next part runs when we use records[2] after, since records[2] doesn't exist in search
     try:
         quantity = int(parts[2].strip())
@@ -155,7 +176,7 @@ def process_transactions(lines):
             if item is None:
                 stock[name.strip().lower()] = MedicalInventory(name,quantity,category)
             elif item.category != category:
-                print(f"This line {linenumber} is skipped: {line} | {item.name} is already stored under {item.category} not the {category}")
+                print(f"This line {linenumber} is skipped: {line} | Item's name is already inside the category")
             else:
                 ok, reasontwo = item.add_stock(quantity)
                 if not ok:
@@ -171,6 +192,7 @@ def process_transactions(lines):
             if item is None:
                 print(f"Line {linenumber} is skipped| This is why: {name} was not found")
     return stock
+
 # test = ["ADD, Surgical Masks, 90, PPE",
 #           "",
 #           "add, Surgical Masks, 7, PPE",
@@ -193,7 +215,9 @@ def process_transactions(lines):
 def find_item(items, name):
     """Find and return an item from a dictionary that also catches case sensitive names"""
     cleaned_matching = name.strip().lower()
+    # wanted matching names so it gets any thing we type in, otherwise this isn't necessary
     return items.get(cleaned_matching)
+
 # tester = {"digital thermometers": MedicalInventory("Digital Thermometers", 90,"Equipment"),
 #           "adhesive bandages": MedicalInventory("Adhesive Bandages",4,"Wound Care"),
 #           "compression stockings": MedicalInventory("Compression Stockings",21,"Wound Care")
@@ -210,6 +234,8 @@ def export_to_json(items, filepath="inventory.json"):
     data = []
     for item in items.values():
         data.append(item.to_dict())
+        # changing into a dict, so its loadable onto JSON
+        # got an serilization error otherwise
     with open(filepath, "w") as f:
         json.dump(data, f, indent=2)
 
@@ -221,10 +247,16 @@ items = process_transactions(lines)
 print("Total lines: ",len(lines))
 print_summary(items)
 export_to_json(items)
-
-'''
-# TODO: point this at the data file for the scenario you chose.
-lines = read_batch_file("data/athletic_transactions.txt")
-items = process_transactions(lines)
-print_summary(items)
-export_to_json(items)'''
+print("Low stock items grouped by category:")
+low_stock = low_stock_finder(items)
+for category, name in low_stock.items():
+    # unpacking into my low stock variable items
+    print(f"---- {category} ----")
+    # printing a title type format
+    if name:
+        for item in name:
+            print(f"{item.name}: {item.quantity}")
+            # prints which name and how many is low
+    else:
+        print("Nothing is low stock! No neeed to restock right now!")
+        # otherwise print nothing is low
