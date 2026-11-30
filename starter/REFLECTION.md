@@ -33,9 +33,15 @@
 > `data/SOURCE.md` for the full list of edge-case types. You need at
 > least 3 different types.
 
-1. _TODO_
-2. _TODO_
-3. _TODO_
+1. Line 147 : ADD,Saline Solution 500mL,five,Medication 
+The "five" should be an integer so we can perform arthmetic on it.  
+My code skips this line.
+2. Line 283 : add,Surgical Face Masks,5,PPE  
+The "add" should follow the rest of the formart and be all uppercase  
+My code fixes this automatically by changing it through command[0].upper()
+3. Line 348 : ADD,  Hand Sanitizer 8oz  ,7,PPE  
+There shouldn't be spaces before nor after the name of the item.  
+My code fixes this automatically when we do .strip(), which strips the surrounding spaces around the string
 
 ## Function scope
 
