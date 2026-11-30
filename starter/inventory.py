@@ -28,13 +28,17 @@ class MedicalInventory:
         self.category = category
         # we don't add command here as an attribute because we don't actually call it
     def __str__(self):
-            return f"Name: {self.name}, Quantity: {self.quantity}, Category: {self.category}"
-        
-
+            return f"Name: {self.name}, Quantity: {self.quantity}, Category: {self.category}"       
     def is_low_stock(self):
         """Returns true if the quantity is at or below the quantity's cutoff"""
         cutoff = self.low_specific.get(self.category, self.low_general)
         return 0 <= self.quantity <= cutoff
+    def to_dict(self):
+        return {"name" : self.name,
+                "quantity" : self.quantity,
+                "category" : self.category,
+                "low_stock" : self.is_low_stock(),
+                }
     
     def add_stock(self, amount):
         if amount <= 0:
@@ -42,13 +46,15 @@ class MedicalInventory:
         self.quantity += amount
         return True, "Stock successfully added!"
     def reduce_stock(self, amount):
+        if amount <= 0:
+            return False, "The stock can't be changed with this amount because it's either a zero or negative"
         if amount > self.quantity:
             return False, "Your amount will be negative"
         self.quantity -= amount
         return True, "Stock reduced successfully!"
 
-masks = MedicalInventory("Surgical Face Masks", 29, "PPE") 
-gloves = MedicalInventory("Nitrile Exam Gloves (M)", 20, "PPE")
+# masks = MedicalInventory("Surgical Face Masks", 29, "PPE") 
+# gloves = MedicalInventory("Nitrile Exam Gloves (M)", 20, "PPE")
 # testing to see if the method works
 # print(masks.is_low_stock()) 
 # This should print out False because 29 > 20, meaning we don't need to restock
@@ -71,7 +77,7 @@ def validate_line(line):
     an invalid one?"""
     line = line.strip()
     if line == "":
-        return False, "Blank : missing category"
+        return False, "Blank line"
     parts = line.split(',')
     records = []
     for x in parts:
@@ -93,7 +99,7 @@ def validate_line(line):
         return True, (command, name, None, None)
         # included this so the next part runs when we use records[2] after, since records[2] doesn't exist in search
     try:
-        quantity = int(parts[2])
+        quantity = int(parts[2].strip())
         # was going to do this without a try, but an error came up because in the dataset there is a "five" in the quantity column
     except ValueError:
         return False, f"'{parts[2]}' is not a whole number"
@@ -108,28 +114,22 @@ def validate_line(line):
         # if there isn't a category value, we return false
     return True, (command, name, quantity, category)
 
-print(validate_line("ADD, Surgical Masks, 90, PPE"))
-# perfect one
-print(validate_line("add, Surgical Masks, 7, PPE"))
-# lowercase, checking if the upper works
-print(validate_line("random, Surgical Masks, 7, PPE"))
-# checking to see if non command works, got a keyerror instead of continuing with the next print
-print(validate_line("RAMOVE, Surgical Masks, 90, PPE"))
-# checking to see if a mistyped command will get caught
-print(validate_line("ADD, Surgical Masks, 7 million, PPE"))
-# checking to see if a non-integer would work, got the keyerror above this print line, but when commented out, it did catch it
-print(validate_line("Search, Surgical Masks, 90, PPE"))
-# checking to see if a fieldout error would be caught and continue running
-print(validate_line("SEARCH, Surgical Masks"))
-# safety print to see if it prints the actual correct field out
+# print(validate_line("ADD, Surgical Masks, 90, PPE"))
+# # perfect one
+# print(validate_line("add, Surgical Masks, 7, PPE"))
+# # lowercase, checking if the upper works
+# print(validate_line("random, Surgical Masks, 7, PPE"))
+# # checking to see if non command works, got a keyerror instead of continuing with the next print
+# print(validate_line("RAMOVE, Surgical Masks, 90, PPE"))
+# # checking to see if a mistyped command will get caught
+# print(validate_line("ADD, Surgical Masks, 7 million, PPE"))
+# # checking to see if a non-integer would work, got the keyerror above this print line, but when commented out, it did catch it
+# print(validate_line("Search, Surgical Masks, 90, PPE"))
+# # checking to see if a fieldout error would be caught and continue running
+# print(validate_line("SEARCH, Surgical Masks"))
+# # safety print to see if it prints the actual correct field out
     
 
-
-
-
-lines = read_batch_file(DATA_FILE)
-print("Total lines: ",len(lines))
-# showcase how many total lines there is
 
     # TODO: implement. One choice worth making on purpose: a quantity can
     # be present but not a number ("five"). Wrap int(quantity) in a
@@ -142,7 +142,7 @@ def process_transactions(lines):
     """TODO: write your own docstring."""
     stock = {}
     for linenumber, line in enumerate(lines, start=1):
-        # want to count it line by line, which is why we use enumerate here
+        # want to count/show line by line, which is why we use enumerate here
         if line.strip() == "":
             continue
         ok, reason = validate_line(line)
@@ -150,6 +150,26 @@ def process_transactions(lines):
             print(f"This line {linenumber} is skipped: {line} | This is why: {reason}")
             continue
         command, name, quantity, category = reason
+        item = find_item(stock, name)
+        if command == "ADD":
+            if item is None:
+                stock[name.strip().lower()] = MedicalInventory(name,quantity,category)
+            elif item.category != category:
+                print(f"This line {linenumber} is skipped: {line} | {item.name} is already stored under {item.category} not the {category}")
+            else:
+                ok, reasontwo = item.add_stock(quantity)
+                if not ok:
+                    print(f"This line {linenumber} is skipped: {line} | This is why: {reasontwo}")
+        if command == "REMOVE":
+            if item is None:
+                print(f"This line {linenumber} is skipped: {line} |  It can't be removed because '{name}' doesn't exist")
+            else:
+                ok, reasontwo = item.reduce_stock(quantity)
+                if not ok:
+                    print(f"This line {linenumber} is skipped: {line} | This is why: {reasontwo}")
+        if command == "SEARCH":
+            if item is None:
+                print(f"Line {linenumber} is skipped| This is why: {name} was not found")
     return stock
 # test = ["ADD, Surgical Masks, 90, PPE",
 #           "",
@@ -174,27 +194,33 @@ def find_item(items, name):
     """Find and return an item from a dictionary that also catches case sensitive names"""
     cleaned_matching = name.strip().lower()
     return items.get(cleaned_matching)
+# tester = {"digital thermometers": MedicalInventory("Digital Thermometers", 90,"Equipment"),
+#           "adhesive bandages": MedicalInventory("Adhesive Bandages",4,"Wound Care"),
+#           "compression stockings": MedicalInventory("Compression Stockings",21,"Wound Care")
+#           }
 
-tester = {"digital thermometers": MedicalInventory("Digital Thermometers", 90,"Equipment"),
-          "adhesive bandages": MedicalInventory("Adhesive Bandages",4,"Wound Care"),
-          "compression stockings": MedicalInventory("Compression Stockings",21,"Wound Care")
-          }
-
-print(find_item((tester, "DIGITAL THERMOMETERS")))
-print(find_item((tester, "adhesive bandages")))
+# print(find_item(tester, "DIGITAL THERMOMETERS"))
+# print(find_item(tester, "adhesive bandages"))
+# print(find_item(tester, "  COmpression stockINGS    "))
+# print(find_item(tester, "Acetaminophen"))
 
 def export_to_json(items, filepath="inventory.json"):
     """TODO: write your own docstring. json.dump can't write your objects
     directly, so turn each one into a dict first."""
-    # TODO: implement
-    pass
-
+    data = []
+    for item in items.values():
+        data.append(item.to_dict())
+    with open(filepath, "w") as f:
+        json.dump(data, f, indent=2)
 
 def print_summary(items):
     """TODO: write your own docstring."""
+
 lines = read_batch_file(DATA_FILE)
+items = process_transactions(lines)
 print("Total lines: ",len(lines))
-process_transactions(lines)
+print_summary(items)
+export_to_json(items)
 
 '''
 # TODO: point this at the data file for the scenario you chose.
