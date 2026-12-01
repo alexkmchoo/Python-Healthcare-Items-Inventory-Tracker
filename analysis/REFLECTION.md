@@ -137,6 +137,5 @@ field_count only has three keys: ADD, REMOVE, and SEARCH. There's no "RANDOM", s
 Your "unknown command" check is on the lines below, so Python never reaches it.
 The idea to take from this
 An if check only protects the lines that run after it. Your unknown-command check does catch the bad command, but only if it gets to run first. Right now the line that crashes executes before the line meant to prevent the crash  
-- **How I checked it:**  
-AI told me "Your "unknown command" check is on the lines below, so Python never reaches it." and "only if it gets to run first". I didn't really have to make a check for this, instead I switched the order around and placed the command check ahead of my length check (swapped the order) and my testing worked
+- **How I checked it:**  AI told me "Your "unknown command" check is on the lines below, so Python never reaches it." and "only if it gets to run first". I didn't really have to make a check for this, instead I switched the order around and placed the command check ahead of my length check (swapped the order) and my testing worked
 - **What the check showed:** Again, I didn't have to check this, since I already had my testing written out, I simply just swapped the order like AI told me to
