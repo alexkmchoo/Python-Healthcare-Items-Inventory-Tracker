@@ -46,8 +46,16 @@ Low stock
 ## How to run it  
 1. Move to the folder containing the python file
 When you open a new terminal, move into the folder that has the python file you do this by doing :
-``` cd mod1project/Python-Sporting-Goods-Inventory-Tracker/analysis ```
-that contains the file and type these exact commands :
+```bash
+cd mod1project/Python-Sporting-Goods-Inventory-Tracker/analysis
+```
+
+2. Once you are in there, type this into the terminal :
+```python
+python3 inventory.py
+```
+
+You can also press the play button on the top right corner on VScode !
 
 
 
