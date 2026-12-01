@@ -256,7 +256,7 @@ for category, name in low_stock.items():
     if name:
         for item in name:
             print(f"{item.name}: {item.quantity}")
-            # prints which name and how many is low
+            # prints which name and the quantity in the low_stock function
     else:
         print("Nothing is low stock! No neeed to restock right now!")
         # otherwise print nothing is low
