@@ -34,15 +34,7 @@ My validate_line function has line = line.strip() in it, but line is also used i
 
 ## Search complexity: linear scan vs. dict lookup
 
-> **Instructions (delete before your final push):** which data structure
-> holds your items (a list, a dict keyed by name, or something else)? How
-> does `find_item` look an item up by name? Label your `find_item`'s time
-> complexity: O(n) for a linear scan, or O(1) on average for a dict
-> lookup. Then explain, using your own code, what happens to
-> `find_item`'s runtime if the inventory grows from about 25 items to
-> 10,000.
-
-
+My items live in a dict keyed by name. 'find_item' looks up an item using .get() after its been cleaned with .strip().lower(). 'find_item' is an O(1) on average for a dict lookup. Even if the workload grows from 25 items to 10,000 it still searches it up by key name, so the lookup time stays the same.
 
 ## AI-assisted edge-case discovery
 
