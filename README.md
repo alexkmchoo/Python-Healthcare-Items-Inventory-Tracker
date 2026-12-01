@@ -23,6 +23,19 @@ Priya, who is a supply coordinator at a community health clinic needs to know wh
 Priya also wants to know if anything in the data is wrong because it can mess up the counts.
 This matters because things like gloves and guaze are essential in a healthcare setting. They can make do with lower counts of say a certain medication because there are alternatives but there are no alternatives to gloves and guaze pads. PPE and wound care in general will be more important than say equipment and medication.
 
+## Findings  
+A total of 21 lines were skipped 
+ 
+| Why? | Total | Lines |
+| --- | --- | --- |
+| Removing more than in stock | 12 | 74, 90, 130, 152, 161, 180, 252, 264, 357, 379, 395, 427 |
+| Quantity is not a whole number | 3 | 141, 147, 155 |
+| Item wasn't added | 2 | 221, 226 |
+| Incorrect field count | 2 | 358, 374 |
+| Incorrect command | 1 | 328 |
+| Missing name | 1 | 383 |
+
+
 ### 1. Start in a new folder
 
 Work in a folder that is **not** inside an existing git repo. Check with:
