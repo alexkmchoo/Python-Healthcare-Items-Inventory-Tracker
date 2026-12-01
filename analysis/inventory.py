@@ -12,12 +12,7 @@ Before your final push you'll rename this folder to analysis/.
 import json
 
 DATA_FILE = "/Users/alexc/Documents/mod1project/Python-Sporting-Goods-Inventory-Tracker/data/healthcare_transactions.txt"
-low_general = 13
-low_specific = {"PPE": 20,
-    "Wound Care" : 20,
-    "Equipment" : 10,
-    "Medication" : 15
-    }
+
 class MedicalInventory:
     """Represents medical item in inventory with tracking"""
     low_general = 13
@@ -154,7 +149,7 @@ def validate_line(line):
             # doesn't matter if it's upper or lower
             category = x
             # because we are making it match the category name anyways
-    if category not in low_specific.keys():
+    if category not in MedicalInventory.low_specific.keys():
         return False, "category doesn't exist"
         # if the category isn't a key in the dict then we label it as doesn't exist
     return True, (command, name, quantity, category)
@@ -164,9 +159,9 @@ def validate_line(line):
 # # perfect one
 # print(validate_line("add, Surgical Masks, 7, PPE"))
 # # lowercase, checking if the upper works
-print(validate_line("add, Surgical Masks, 7, PPEEE"))
-# checking to see if a incorrect category is caught
-print(validate_line("add, Surgical Masks, 7, MEDICATION"))
+# print(validate_line("add, Surgical Masks, 7, PPEEE"))
+# # checking to see if a incorrect category is caught
+# print(validate_line("add, Surgical Masks, 7, MEDICATION"))
 # checking to see if an incorrect cased category is fixed
 # print(validate_line("random, Surgical Masks, 7, PPE"))
 # # checking to see if non command works, got a keyerror instead of continuing with the next print
