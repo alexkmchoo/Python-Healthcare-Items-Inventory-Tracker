@@ -23,12 +23,14 @@ class MedicalInventory:
     }
 
     def __init__(self, name, quantity, category):
+        """initializing my attributes"""
         self.name = name
         self.quantity = quantity 
         self.category = category
         # we don't add command here as an attribute because we don't actually call it
     def __str__(self):
-            return f"Name: {self.name}, Quantity: {self.quantity}, Category: {self.category}"       
+        """method for reader visibility"""
+        return f"Name: {self.name}, Quantity: {self.quantity}, Category: {self.category}"       
     def is_low_stock(self):
         """Returns true if the quantity is at or below the quantity's cutoff"""
         cutoff = self.low_specific.get(self.category, self.low_general)
@@ -36,7 +38,7 @@ class MedicalInventory:
         return 0 <= self.quantity <= cutoff
         # quantity has to be between 0 and the cutoff limit
     def to_dict(self):
-        # made a function here to call when I change JSON to a dict
+        """Function made to call in export JSON later, Changes inventory to a dict so JSON can read it"""
         return {"name" : self.name,
                 "quantity" : self.quantity,
                 "category" : self.category,
@@ -66,12 +68,12 @@ class MedicalInventory:
 # This should print out True because 20 = 20, meaning we we are at the threshold, but if we are below we need to restock
 
 def get_quantity(item):
-    '''returns an item's quantity'''
+    """returns an item's quantity"""
     return item.quantity
     # gets the quantity of the items, so I can call it in my low stock finder function
 
 def low_stock_finder(items):
-    '''return a dict of category sorted by lowest quantity'''
+    """return a dict of category sorted by lowest quantity"""
     # making a function here to support my summarizer of running totals
     low = {}
     # created a dict called low
@@ -195,7 +197,7 @@ def process_transactions(lines):
                 # if item isn't in the inventory yet, we create a new entry in stock
                 # strip the extra spaces, lower everything for name matching before we put it into stock
             elif item.category != category:
-                print(f"This line {linenumber} is skipped: {line} | Item's name is already the category so it can't be in category")
+                print(f"This line {linenumber} is skipped: {line} | {item.name} is already in {item.category}")
                 # if it's already in stock, we print it's already in there
             else:
                 ok, reasontwo = item.add_stock(quantity)
@@ -258,14 +260,16 @@ def export_to_json(items, filepath="inventory.json"):
 
 def print_summary(items):
     """Print every item plus a low stock summary for all items"""
-
 lines = read_batch_file(DATA_FILE)
 items = process_transactions(lines)
 print("Total lines: ",len(lines))
 print_summary(items)
 export_to_json(items)
-# not included : write a function here for summary of total stock, ask in presentation tomorrow or get feedback
-# would be something like for item in items.values(), print the value 
+print("-------------------- In stock summary --------------------")
+for item in items.values():
+    # for every item, we are going to print it's value (quantity)
+    print(item)
+    # print the summary for each item
 print("Low stock items grouped by category:")
 low_stock = low_stock_finder(items)
 for category, name in low_stock.items():
