@@ -146,3 +146,16 @@ AI told me "Your "unknown command" check is on the lines below, so Python never 
 
 **What the check showed:**  
 Again, I didn't have to check this, since I already had my testing written out, I simply just swapped the order like AI told me to
+
+
+# Above and Beyond  
+This is the reflection for the above and beyond section
+
+## Debug Challenge  
+|Line | Code | Error | How I fixed it| Why? |
+| --- | --- | --- | --- | --- |
+| 17 | return self.total / len(self.grades)| self.total was never identified as an attribute | return sum(self.grades) / len(self.grades) | Assuming the code was meant to produce the total, we do this by using sum() instead |
+| 23 | for i in range(len(students) - 1): | There is a - 1 here| Removed the -1 , we can also just loop it | It causes an off-by-one error |
+| 35 | passing = student | This sets passing to student | passing.append(student) | I put the student onject into the passing list we created, instead of overwriting it |
+
+## Preview Pandas
