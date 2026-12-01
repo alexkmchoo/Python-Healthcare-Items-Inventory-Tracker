@@ -30,7 +30,7 @@ Valiates each ADD, REMOVE, and SEARCH line for :
 
 States every invalid line skipped with a reason instead of quietly skipping them, which is what Priya wants  
 Updates inventory to whats in stock and whats low stock  
-Exports final inventory state to JSON
+Exports final inventory state to JSON  
 
 ## Findings  
 A total of 21 lines were skipped 
