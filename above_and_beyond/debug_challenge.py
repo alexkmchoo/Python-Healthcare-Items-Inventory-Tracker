@@ -15,16 +15,12 @@ class Student:
 
     def average(self):
         return sum(self.grades) / len(self.grades)
-        # self.total was never idenfitied 
-        # we change this to sum since we want the total
 
 
 def find_top_student(students):
     """Return the student with the highest average grade."""
     top = students[0]
     for i in range(len(students)):
-        # why do we have a - 1 here?
-        # removed the -1 
         if students[i].average() > top.average():
             top = students[i]
     return top
