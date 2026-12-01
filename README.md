@@ -18,7 +18,10 @@ Write it for an employer who has never seen this assignment.
 
 ---
 
-## Setup
+## Buisness Scenario  
+Priya, who is a supply coordinator at a community health clinic needs to know whats running low in each supply category. It is an issue if she runs out of gloves or gauze mid-appointment and not just an inconvienece.
+Priya also wants to know if anything in the data is wrong because it can mess up the counts.
+This matters because things like gloves and guaze are essential in a healthcare setting. They can make do with lower counts of say a certain medication because there are alternatives but there are no alternatives to gloves and guaze pads. PPE and wound care in general will be more important than say equipment and medication.
 
 ### 1. Start in a new folder
 
