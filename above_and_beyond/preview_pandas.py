@@ -16,10 +16,10 @@ import glob
 import pandas as pd
 
 # Finds whichever scenario's data file you kept -- see PROJECT_OVERVIEW.md.
-data_files = glob.glob("data/*_transactions.txt")
+data_files = glob.glob("/Users/alexc/Documents/mod1project/Python-Sporting-Goods-Inventory-Tracker/data/healthcare_transactions.txt")
 if len(data_files) != 1:
     raise SystemExit(
-        f"Expected exactly one data/*_transactions.txt file, found "
+        f"Expected exactly one data/healthcare_transactions.txt file, found "
         f"{len(data_files)}: {data_files}. Did you delete the other 3 "
         f"scenarios' data files after choosing yours (see PROJECT_OVERVIEW.md)?"
     )
