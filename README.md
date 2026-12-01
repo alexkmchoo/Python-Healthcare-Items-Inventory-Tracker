@@ -33,15 +33,23 @@ A total of 21 lines were skipped
 | Item wasn't added | 2 | 221, 226 |
 | Incorrect field count | 2 | 358, 374 |
 | Incorrect command | 1 | 328 |
-| Missing name | 1 | 383 |
+| Missing name | 1 | 383 |  
 
-Low stock 
+Low stock
 | Category | Low/Stocked | Which item is low and how much do we have? |
 | --- | --- | --- |
 | PPE | Stocked | N/A |
 | Wound Care | Low | Elastic Bandages : 1 Cotton Swabs : 17 |
 | Equipment | Low | Blood Pressure Cuffs : 0 |
 | Medication | Stocked | N/A |
+
+## How to run it  
+1. Move to the folder containing the python file
+When you open a new terminal, move into the folder that has the python file you do this by doing :
+``` cd mod1project/Python-Sporting-Goods-Inventory-Tracker/analysis ```
+that contains the file and type these exact commands :
+
+
 
 
 ### 1. Start in a new folder

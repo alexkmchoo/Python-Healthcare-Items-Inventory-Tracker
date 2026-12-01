@@ -35,14 +35,19 @@
 
 1. Line 147 : ADD,Saline Solution 500mL,five,Medication 
 The "five" should be an integer so we can perform arthmetic on it.  
-My code skips this line.
+My code catches it and skips this line (and any line that has a string or blank in the quantity index)
 2. Line 283 : add,Surgical Face Masks,5,PPE  
 The "add" should follow the rest of the formart and be all uppercase  
 My code fixes this automatically by changing it through command[0].upper()
 3. Line 348 : ADD,  Hand Sanitizer 8oz  ,7,PPE  
 There shouldn't be spaces before nor after the name of the item.  
 My code fixes this automatically when we do .strip(), which strips the surrounding spaces around the string
-
+4. Line 358 : ADD,Elastic Bandages,7,Wound Care,extra,fields  
+There are extra fields in some lines. For "ADD", like stated, there should only be 4 fields and this has 6.  
+My code catches this and skips the line instead of fixing it, labeling it as "number of fields must be equal to stated number of fields"
+5. Line 328 : ADDD,Blood Pressure Cuffs,5,Equipment  
+There is a misspelled command here.
+My code catches this and skips this line (and any other misspelled or incorrectly typed command) instead of fixing it and labels it as an unknown command, it must be ADD, REMOVE, or SEARCH
 ## Function scope
 
 > **Instructions (delete before your final push):** in your own words,
