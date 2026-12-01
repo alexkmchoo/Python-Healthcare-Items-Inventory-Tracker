@@ -12,7 +12,12 @@ Before your final push you'll rename this folder to analysis/.
 import json
 
 DATA_FILE = "/Users/alexc/Documents/mod1project/Python-Sporting-Goods-Inventory-Tracker/data/healthcare_transactions.txt"
-
+low_general = 13
+low_specific = {"PPE": 20,
+    "Wound Care" : 20,
+    "Equipment" : 10,
+    "Medication" : 15
+    }
 class MedicalInventory:
     """Represents medical item in inventory with tracking"""
     low_general = 13
@@ -32,24 +37,28 @@ class MedicalInventory:
     def is_low_stock(self):
         """Returns true if the quantity is at or below the quantity's cutoff"""
         cutoff = self.low_specific.get(self.category, self.low_general)
+        # cutoff (limit) is set to category specific low stock threshold 
         return 0 <= self.quantity <= cutoff
+        # quantity has to be between 0 and the cutoff limit
     def to_dict(self):
+        # made a function here to call when I change JSON to a dict
         return {"name" : self.name,
                 "quantity" : self.quantity,
                 "category" : self.category,
                 "low_stock" : self.is_low_stock(),
-                }
-    
+                }    
     def add_stock(self, amount):
+        '''Adds stock through a stated quantity, which can't be negative, zero'''
         if amount <= 0:
             return False, "Amount must be a positive number"
         self.quantity += amount
         return True, "Stock successfully added!"
     def reduce_stock(self, amount):
+        '''Removes stock through a stated quantity which can't be negative, zero, or more than what we can'''
         if amount <= 0:
             return False, "The stock can't be changed with this amount because it's either a zero or negative"
         if amount > self.quantity:
-            return False, "Your amount will be negative"
+            return False, "If reduced further, the amount will be negative"
         self.quantity -= amount
         return True, "Stock reduced successfully!"
 
@@ -59,7 +68,7 @@ class MedicalInventory:
 # print(masks.is_low_stock()) 
 # This should print out False because 29 > 20, meaning we don't need to restock
 # print(gloves.is_low_stock())
-# # This should print out False because 20 = 20, meaning we we are at the threshold, we need to restock
+# This should print out True because 20 = 20, meaning we we are at the threshold, but if we are below we need to restock
 
 def get_quantity(item):
     '''returns an item's quantity'''
@@ -137,6 +146,17 @@ def validate_line(line):
     if category == '':
         return False, "Missing a category here"
         # if there isn't a category value, we return false
+    for x in MedicalInventory.low_specific.keys():
+        # x is my variable, write a loop here to get the keys of my low specific
+        # used low specific here because it contains a dict of my keys
+        if category.upper() == x.upper():
+            # set category upper equal to my new variable upper
+            # doesn't matter if it's upper or lower
+            category = x
+            # because we are making it match the category name anyways
+    if category not in low_specific.keys():
+        return False, "category doesn't exist"
+        # if the category isn't a key in the dict then we label it as doesn't exist
     return True, (command, name, quantity, category)
     # otherwise return the correct field format
 
@@ -144,6 +164,10 @@ def validate_line(line):
 # # perfect one
 # print(validate_line("add, Surgical Masks, 7, PPE"))
 # # lowercase, checking if the upper works
+print(validate_line("add, Surgical Masks, 7, PPEEE"))
+# checking to see if a incorrect category is caught
+print(validate_line("add, Surgical Masks, 7, MEDICATION"))
+# checking to see if an incorrect cased category is fixed
 # print(validate_line("random, Surgical Masks, 7, PPE"))
 # # checking to see if non command works, got a keyerror instead of continuing with the next print
 # print(validate_line("RAMOVE, Surgical Masks, 90, PPE"))
@@ -154,13 +178,6 @@ def validate_line(line):
 # # checking to see if a fieldout error would be caught and continue running
 # print(validate_line("SEARCH, Surgical Masks"))
 # # safety print to see if it prints the actual correct field out
-    
-
-
-    # TODO: implement. One choice worth making on purpose: a quantity can
-    # be present but not a number ("five"). Wrap int(quantity) in a
-    # try/except ValueError. That asks Python "did this work?" instead
-    # of trying to predict every way it could fail.
 
 
 
@@ -183,7 +200,7 @@ def process_transactions(lines):
                 # if item isn't in the inventory yet, we create a new entry in stock
                 # strip the extra spaces, lower everything for name matching before we put it into stock
             elif item.category != category:
-                print(f"This line {linenumber} is skipped: {line} | Item's name is already inside the category")
+                print(f"This line {linenumber} is skipped: {line} | Item's name is already the category so it can't be in category")
                 # if it's already in stock, we print it's already in there
             else:
                 ok, reasontwo = item.add_stock(quantity)
@@ -216,11 +233,6 @@ def process_transactions(lines):
 # ]
 # result = process_transactions(test)
 # print(result)
-    # TODO: implement. Loop over the lines, apply each valid one to your
-    # collection of items, and print a specific message for each line
-    # you skip. Return the collection at the end. The full inventory
-    # printout is print_summary's job, not this function's.
-    
 
 
 def find_item(items, name):
@@ -258,7 +270,7 @@ print("Total lines: ",len(lines))
 print_summary(items)
 export_to_json(items)
 # not included : write a function here for summary of total stock, ask in presentation tomorrow or get feedback
-# would be something like for item in items.value(), print the value 
+# would be something like for item in items.values(), print the value 
 print("Low stock items grouped by category:")
 low_stock = low_stock_finder(items)
 for category, name in low_stock.items():
@@ -270,5 +282,5 @@ for category, name in low_stock.items():
             print(f"{item.name}: {item.quantity}")
             # prints which name and the quantity in the low_stock function
     else:
-        print("Nothing is low stock! No neeed to restock right now!")
+        print("Nothing is low stock! No need to restock right now!")
         # otherwise print nothing is low
