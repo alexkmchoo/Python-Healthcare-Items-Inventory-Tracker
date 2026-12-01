@@ -1,16 +1,5 @@
 # Programming Fundamentals Project: Inventory Tracker
 
-**Replace this README before submitting your final project with:**
-
-
-- **Key decisions:** your class attributes and why, your main assumption,
-  and your search approach with its Big-O.
-- **How to run it:** the exact command.
-- **Reflection:** 2-3 bullets on what you learned and what you'd improve,
-  linking to `analysis/REFLECTION.md`.
-
-Write it for an employer who has never seen this assignment.
-
 # Health Clinic Inventory Tracker
 A python inventory tracker built for Priya who needs to track stock levels, indenfiy which items are low stock and catch invalid log lines
 
