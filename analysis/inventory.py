@@ -180,8 +180,11 @@ def process_transactions(lines):
         if command == "ADD":
             if item is None:
                 stock[name.strip().lower()] = MedicalInventory(name,quantity,category)
+                # if item isn't in the inventory yet, we create a new entry in stock
+                # strip the extra spaces, lower everything for name matching before we put it into stock
             elif item.category != category:
                 print(f"This line {linenumber} is skipped: {line} | Item's name is already inside the category")
+                # if it's already in stock, we print it's already in there
             else:
                 ok, reasontwo = item.add_stock(quantity)
                 if not ok:
@@ -189,6 +192,8 @@ def process_transactions(lines):
         if command == "REMOVE":
             if item is None:
                 print(f"This line {linenumber} is skipped: {line} |  It can't be removed because '{name}' doesn't exist")
+                # can't remove because name doesn't exist
+                # included this in remove because I hand counted two false names under the remove command
             else:
                 ok, reasontwo = item.reduce_stock(quantity)
                 # called my reduce stock method here to skip the lines where it will go negative
@@ -240,7 +245,7 @@ def export_to_json(items, filepath="inventory.json"):
     for item in items.values():
         data.append(item.to_dict())
         # changing into a dict, so its loadable onto JSON
-        # got an serilization error otherwise
+        # got an serilization error before changing it into a dict
     with open(filepath, "w") as f:
         json.dump(data, f, indent=2)
 
@@ -252,6 +257,8 @@ items = process_transactions(lines)
 print("Total lines: ",len(lines))
 print_summary(items)
 export_to_json(items)
+# not included : write a function here for summary of total stock, ask in presentation tomorrow or get feedback
+# would be something like for item in items.value(), print the value 
 print("Low stock items grouped by category:")
 low_stock = low_stock_finder(items)
 for category, name in low_stock.items():
