@@ -2,12 +2,7 @@
 
 **Replace this README before submitting your final project with:**
 
-- **Title and one-line summary:** what you built and for whom.
-- **Business scenario:** your stakeholder, their problem, and why it
-  matters.
-- **What it does:** what your script does with the transaction file.
-- **Findings:** what your real run showed, such as how many lines were
-  skipped and why, and which items are low on stock.
+
 - **Key decisions:** your class attributes and why, your main assumption,
   and your search approach with its Big-O.
 - **How to run it:** the exact command.
@@ -16,12 +11,26 @@
 
 Write it for an employer who has never seen this assignment.
 
----
+# Health Clinic Inventory Tracker
+A python inventory tracker built for Priya who needs to track stock levels, indenfiy which items are low stock and catch invalid log lines
 
 ## Buisness Scenario  
 Priya, who is a supply coordinator at a community health clinic needs to know whats running low in each supply category. It is an issue if she runs out of gloves or gauze mid-appointment and not just an inconvienece.
 Priya also wants to know if anything in the data is wrong because it can mess up the counts.
 This matters because things like gloves and guaze are essential in a healthcare setting. They can make do with lower counts of say a certain medication because there are alternatives but there are no alternatives to gloves and guaze pads. PPE and wound care in general will be more important than say equipment and medication.
+
+## What it does  
+Reads the data transaction file line by line while skipping blanks  
+Valiates each ADD, REMOVE, and SEARCH line for :  
+- correct and case sensitive command names
+- correct field count 
+- valid, empty, or case sensitive names
+- non-integer or empty quantities
+- case sensitive or empty category names  
+
+States every invalid line skipped with a reason instead of quietly skipping them, which is what Priya wants  
+Updates inventory to whats in stock and whats low stock  
+Exports final inventory state to JSON
 
 ## Findings  
 A total of 21 lines were skipped 
@@ -43,6 +52,8 @@ Low stock
 | Equipment | Low | Blood Pressure Cuffs : 0 |
 | Medication | Stocked | N/A |
 
+## Key Decisions   
+
 ## How to run it  
 1. Move to the folder containing the python file
 When you open a new terminal, move into the folder that has the python file you do this by doing :
@@ -57,7 +68,7 @@ python3 inventory.py
 
 You can also press the play button on the top right corner on VScode !
 
-
+## Reflection
 
 
 ### 1. Start in a new folder
