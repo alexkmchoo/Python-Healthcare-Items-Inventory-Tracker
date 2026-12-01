@@ -42,7 +42,7 @@ My validate_line function has line = line.strip() in it, but line is also used i
 > `find_item`'s runtime if the inventory grows from about 25 items to
 > 10,000.
 
-_TODO_
+
 
 ## AI-assisted edge-case discovery
 
