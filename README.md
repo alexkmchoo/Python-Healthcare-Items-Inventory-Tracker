@@ -25,7 +25,7 @@ This matters because things like gloves and guaze are essential in a healthcare 
 
 ## Findings  
 A total of 21 lines were skipped 
- 
+
 | Why? | Total | Lines |
 | --- | --- | --- |
 | Removing more than in stock | 12 | 74, 90, 130, 152, 161, 180, 252, 264, 357, 379, 395, 427 |
@@ -34,6 +34,14 @@ A total of 21 lines were skipped
 | Incorrect field count | 2 | 358, 374 |
 | Incorrect command | 1 | 328 |
 | Missing name | 1 | 383 |
+
+Low stock 
+| Category | Low/Stocked | Which item is low and how much do we have? |
+| --- | --- | --- |
+| PPE | Stocked | N/A |
+| Wound Care | Low | Elastic Bandages : 1 Cotton Swabs : 17 |
+| Equipment | Low | Blood Pressure Cuffs : 0 |
+| Medication | Stocked | N/A |
 
 
 ### 1. Start in a new folder
