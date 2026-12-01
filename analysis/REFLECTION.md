@@ -1,12 +1,5 @@
 # Written Reflection
 
-> **Instructions (delete before your final push):** this file has six
-> required sections. Fill each one in based on what you actually built,
-> not a generic textbook answer. Every block like this one, starting with
-> **Instructions (delete before your final push)**, is guidance from us.
-> **Delete each one, and every `_TODO_`, once you've written your
-> answer.** Keep the `##` headings and your own writing.
-
 ## Assumptions (Question, Assumption, Risk)
 
 1. Assumption 1
@@ -59,28 +52,91 @@ You would check it the same way, but this AI prompt gives it access to your data
 
 ## One real AI prompt, checked
 
-> **Instructions (delete before your final push):** paste one prompt you
-> actually used with an AI during this sprint, word for word, in the box
-> below. Then fill in the four lines under it:
->
-> - **Technique:** which technique(s) it uses (Task / Context / Evidence /
->   Output, one-shot, XML tags, plan mode, tests and edge cases), and
->   where each one shows up in the prompt.
-> - **What came back:** the AI's answer, trimmed but not reworded.
-> - **How I checked it:** one concrete check you ran yourself: a case you
->   worked by hand, a test you wrote, or re-running your code on your
->   data file.
-> - **What the check showed:** was the answer right, partly right, or
->   wrong? What did you keep, change or throw out?
->
-> Didn't use AI? Write the prompt you would have used, label it "not
-> sent", and run the same check on your own code instead.
+I always prime my AI tool of choice with:  
+"Don't give me the code. Instead, teach me and guide me in the right direction"
 
-```text
-(paste your prompt here)
+```This is my code:
+def read_batch_file(filepath):
+    """ Read the batch file at `filepath` and return a list of its lines (strings), unchanged"""
+    with open(filepath) as f:
+        lines = f.read().splitlines()
+    return lines
+
+field_count = {"ADD": 4, "REMOVE": 3, "SEARCH": 2}
+# set what each field should hold 
+def validate_line(line):
+    """TODO: write your own docstring. What makes an ADD, REMOVE, or
+    SEARCH line valid? What do you return for a valid line, and what for
+    an invalid one?"""
+    line = line.strip()
+    if line == "":
+        return False, "Blank line"
+    parts = line.split(',')
+    records = []
+    for x in parts:
+        records.append(x.strip())
+    command = records[0].upper()
+    # automatically change all commands to uppercase, since thats the majority format
+    if len(records) != field_count[command]:
+            return False, f"The number of fields must equal the stated field count. I got: {len(records)}"
+    if command not in field_count:
+        return False, "Unknown command, its not ADD, REMOVE, or SEARCH"
+        # catches any mistyped commands or random commands
+        # Kept getting a KeyError, even though I have something that catches it, so moved this above the length check and it worked
+        # We stated the number of fields each command must have , this checks it so we can safely move on
+    name = records[1]
+    if name == "":
+        return False, "Missing a name here"
+        # if there isn't a name, we return false
+    if command == "SEARCH":
+        return True, (command, name, None, None)
+        # included this so the next part runs when we use records[2] after, since records[2] doesn't exist in search
+    try:
+        quantity = int(parts[2].strip())
+        # was going to do this without a try, but an error came up because in the dataset there is a "five" in the quantity column
+    except ValueError:
+        return False, f"'{parts[2]}' is not a whole number"
+    if quantity <=0:
+        return False, "quantity must be greater than 0"
+    if command == "REMOVE":
+        return True, (command, name, quantity, None)
+        # included this here so records[3] after this can be used since remove doesn't have that third index
+    category = records[3]
+    if category == '':
+        return False, "Missing a category here"
+        # if there isn't a category value, we return false
+    return True, (command, name, quantity, category)
+
+print(validate_line("ADD, Surgical Masks, 90, PPE"))
+# perfect one
+print(validate_line("add, Surgical Masks, 7, PPE"))
+# lowercase, checking if the upper works
+print(validate_line("random, Surgical Masks, 7, PPE"))
+# checking to see if non command works, got a keyerror instead of continuing with the next print
+print(validate_line("RAMOVE, Surgical Masks, 90, PPE"))
+# checking to see if a mistyped command will get caught
+print(validate_line("ADD, Surgical Masks, 7 million, PPE"))
+# checking to see if a non-integer would work, got the keyerror above this print line, but when commented out, it did catch it
+print(validate_line("Search, Surgical Masks, 90, PPE"))
+# checking to see if a fieldout error would be caught and continue running
+print(validate_line("SEARCH, Surgical Masks"))
+# safety print to see if it prints the actual correct field out
+
+I'm getting a keyerror here for my "random" command check even though I have something that catches it, which is if command not in field_count:
+      return False, "Unknown command, its not ADD, REMOVE, or SEARCH"
+
+Why?
 ```
 
-- **Technique:** _TODO_
-- **What came back:** _TODO_
-- **How I checked it:** _TODO_
-- **What the check showed:** _TODO_
+- **Technique:** I used task here : I'm getting a keyerror here for my "random" ... why?. I also used context by providing the code along with the testing data. Evidence was used when I said I have something that cacthes it and pasted my line of code that did. Output was primed at the beginning when I say don't give me the code. Tests/edge cases were provided when I called validate_lines with my test data.
+- **What came back:**  The KeyError comes from the order of your two checks, and you can find it by tracing the random line one step at a time.
+Trace "random, Surgical Masks, 7, PPE"
+command becomes "RANDOM".
+The next thing Python runs is your field-count check. To evaluate it, Python has to look up field_count["RANDOM"].
+field_count only has three keys: ADD, REMOVE, and SEARCH. There's no "RANDOM", so Python raises a KeyError right there, in the middle of that line.
+Your "unknown command" check is on the lines below, so Python never reaches it.
+The idea to take from this
+An if check only protects the lines that run after it. Your unknown-command check does catch the bad command, but only if it gets to run first. Right now the line that crashes executes before the line meant to prevent the crash  
+- **How I checked it:**  
+AI told me "Your "unknown command" check is on the lines below, so Python never reaches it." and "only if it gets to run first". I didn't really have to make a check for this, instead I switched the order around and placed the command check ahead of my length check (swapped the order) and my testing worked
+- **What the check showed:** Again, I didn't have to check this, since I already had my testing written out, I simply just swapped the order like AI told me to
