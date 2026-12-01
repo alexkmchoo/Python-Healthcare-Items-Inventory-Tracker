@@ -62,10 +62,12 @@ class MedicalInventory:
 # # This should print out False because 20 = 20, meaning we we are at the threshold, we need to restock
 
 def get_quantity(item):
+    '''returns an item's quantity'''
     return item.quantity
     # gets the quantity of the items, so I can call it in my low stock finder function
 
 def low_stock_finder(items):
+    '''return a dict of category sorted by lowest quantity'''
     # making a function here to support my summarizer of running totals
     low = {}
     # created a dict called low
@@ -78,6 +80,7 @@ def low_stock_finder(items):
             # if its considered low stock, we add it to our low dict
     for group in low.values():
         group.sort(key = get_quantity)
+        # sort by lowest quantity first
     return low
 
 
@@ -92,9 +95,7 @@ def read_batch_file(filepath):
 field_count = {"ADD": 4, "REMOVE": 3, "SEARCH": 2}
 # set what each field should hold 
 def validate_line(line):
-    """TODO: write your own docstring. What makes an ADD, REMOVE, or
-    SEARCH line valid? What do you return for a valid line, and what for
-    an invalid one?"""
+    """Checks the line and returns True along with the correct fields if valid and False and reason if not"""
     line = line.strip()
     if line == "":
         return False, "Blank line"
@@ -118,6 +119,7 @@ def validate_line(line):
     if command == "SEARCH":
         return True, (command, name, None, None)
         # decided None, None instead of "", "" so it shows there is No data
+        # returns the correct field format for search, since it doesn't have quantity nor category
         # included this so the next part runs when we use records[2] after, since records[2] doesn't exist in search
     try:
         quantity = int(parts[2].strip())
@@ -126,14 +128,17 @@ def validate_line(line):
         return False, f"'{parts[2]}' is not a whole number"
     if quantity <=0:
         return False, "quantity must be greater than 0"
+        # can't have negative numbers 
     if command == "REMOVE":
         return True, (command, name, quantity, None)
+        # return the correct field format for remove, since it doesn't have a category
         # included this here so records[3] after this can be used since remove doesn't have that third index
     category = records[3]
     if category == '':
         return False, "Missing a category here"
         # if there isn't a category value, we return false
     return True, (command, name, quantity, category)
+    # otherwise return the correct field format
 
 # print(validate_line("ADD, Surgical Masks, 90, PPE"))
 # # perfect one
@@ -160,7 +165,7 @@ def validate_line(line):
 
 
 def process_transactions(lines):
-    """TODO: write your own docstring."""
+    """Prints a line skipped and reason why it's skipped"""
     stock = {}
     for linenumber, line in enumerate(lines, start=1):
         # want to count/show line by line, which is why we use enumerate here
@@ -186,6 +191,7 @@ def process_transactions(lines):
                 print(f"This line {linenumber} is skipped: {line} |  It can't be removed because '{name}' doesn't exist")
             else:
                 ok, reasontwo = item.reduce_stock(quantity)
+                # called my reduce stock method here to skip the lines where it will go negative
                 if not ok:
                     print(f"This line {linenumber} is skipped: {line} | This is why: {reasontwo}")
         if command == "SEARCH":
@@ -229,8 +235,7 @@ def find_item(items, name):
 # print(find_item(tester, "Acetaminophen"))
 
 def export_to_json(items, filepath="inventory.json"):
-    """TODO: write your own docstring. json.dump can't write your objects
-    directly, so turn each one into a dict first."""
+    """Convert each item to a dict and writes it to a JSON file"""
     data = []
     for item in items.values():
         data.append(item.to_dict())
@@ -240,7 +245,7 @@ def export_to_json(items, filepath="inventory.json"):
         json.dump(data, f, indent=2)
 
 def print_summary(items):
-    """TODO: write your own docstring."""
+    """Print every item plus a low stock summary for all items"""
 
 lines = read_batch_file(DATA_FILE)
 items = process_transactions(lines)
