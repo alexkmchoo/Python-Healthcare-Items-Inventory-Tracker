@@ -128,7 +128,7 @@ I'm getting a keyerror here for my "random" command check even though I have som
 Why?
 ```
 
-**Technique:**
+**Technique:**  
 I used task here : I'm getting a keyerror here for my "random" ... why?. I also used context by providing the code along with the testing data. Evidence was used when I said I have something that cacthes it and pasted my line of code that did. Output was primed at the beginning when I say don't give me the code. Tests/edge cases were provided when I called validate_lines with my test data.  
 
 **What came back:**  
@@ -144,5 +144,5 @@ An if check only protects the lines that run after it. Your unknown-command chec
 **How I checked it:**  
 AI told me "Your "unknown command" check is on the lines below, so Python never reaches it." and "only if it gets to run first". I didn't really have to make a check for this, instead I switched the order around and placed the command check ahead of my length check (swapped the order) and my testing worked  
 
-**What the check showed:**
+**What the check showed:**  
 Again, I didn't have to check this, since I already had my testing written out, I simply just swapped the order like AI told me to
