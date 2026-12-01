@@ -9,13 +9,6 @@
 
 ## Assumptions (Question, Assumption, Risk)
 
-> **Instructions (delete before your final push):** list at least 2
-> things your stakeholder didn't say that your code still had to decide,
-> such as what counts as "low stock." For each one, fill in:
-> **Question:** what wasn't specified? **Assumption:** what did you
-> decide? **Risk:** what goes wrong if the assumption is wrong, and how
-> would you check it?
-
 1. Assumption 1
    - **Question:** : What do the empty lines in the datafile mean?
    - **Assumption:** : I assume they are for spacing because there is no delimiter seperating blank values
@@ -27,35 +20,17 @@
 
 ## The 3+ edge cases you found and handled
 
-> **Instructions (delete before your final push):** for each one, give
-> the exact line from your data file, what was wrong with it, and what
-> your code does about it. Say whether it skips the line or fixes it. See
-> `data/SOURCE.md` for the full list of edge-case types. You need at
-> least 3 different types.
+| Line number | Line | What's wrong? | Does my code skip or fix it? |
+| --- | --- | --- | --- |
+| 147 | ADD,Saline Solution 500mL,five,Medication | The "five" should be an integer so we can perform arthmetic on it. | My code catches it and skips this line (and any line that has a string or blank in the quantity index) |
+| 283 | add,Surgical Face Masks,5,PPE | The "add" should follow the rest of the format and be all uppercase | My code fixes this automatically by changing it through command[0].upper() | 
+| 328 | ADDD,Blood Pressure Cuffs,5,Equipment | There is a misspelled command here | My code catches this and skips this line (and any other misspelled or incorrectly typed command) instead of fixing it and labels it as an unknown command, it must be ADD, REMOVE, or SEARCH
+| 348 | ADD,  Hand Sanitizer 8oz  ,7,PPE | There shouldn't be spaces before nor after the name of the item | My code fixes this automatically when we do .strip(), which strips the surrounding spaces around the string |
+| 358 | ADD,Elastic Bandages,7,Wound Care,extra,fields | There are extra fields | My code catches this and skips the line instead of fixing it, labeling it as "number of fields must be equal to stated number of fields" |
 
-1. Line 147 : ADD,Saline Solution 500mL,five,Medication 
-The "five" should be an integer so we can perform arthmetic on it.  
-My code catches it and skips this line (and any line that has a string or blank in the quantity index)
-2. Line 283 : add,Surgical Face Masks,5,PPE  
-The "add" should follow the rest of the formart and be all uppercase  
-My code fixes this automatically by changing it through command[0].upper()
-3. Line 348 : ADD,  Hand Sanitizer 8oz  ,7,PPE  
-There shouldn't be spaces before nor after the name of the item.  
-My code fixes this automatically when we do .strip(), which strips the surrounding spaces around the string
-4. Line 358 : ADD,Elastic Bandages,7,Wound Care,extra,fields  
-There are extra fields in some lines. For "ADD", like stated, there should only be 4 fields and this has 6.  
-My code catches this and skips the line instead of fixing it, labeling it as "number of fields must be equal to stated number of fields"
-5. Line 328 : ADDD,Blood Pressure Cuffs,5,Equipment  
-There is a misspelled command here.
-My code catches this and skips this line (and any other misspelled or incorrectly typed command) instead of fixing it and labels it as an unknown command, it must be ADD, REMOVE, or SEARCH
-## Function scope
-
-> **Instructions (delete before your final push):** in your own words,
-> why doesn't a variable created inside one of your functions change a
-> variable with the same name somewhere else in the script? What would
-> break if every variable were visible everywhere?
-
-_TODO_
+## Function scope  
+Variables created inside one of my functions only lives inside those functions. It dies when the function returns something. Some examples in the code are my items variable and my lines variable. Items is used at the bottom of the code and also in find_items(items, name). They can have the same name and it won't change anything.
+My validate_line function has line = line.strip() in it, but line is also used in {line} in the process_transactions function. If it shared, it would quietly overwrite another which is exactly what Priya is worried about. She says "And if a line in our log is wrong, I need to know about it. It can't quietly change our counts"
 
 ## Search complexity: linear scan vs. dict lookup
 
