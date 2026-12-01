@@ -53,6 +53,15 @@ Low stock
 | Medication | Stocked | N/A |
 
 ## Key Decisions   
+**Class Attributes**  
+The attributes are low_general and low_specific. I did a low_specific because Priya stated that it's a real problem and not just an inconvienece if they run out of gloves or guaze mid-appointment. That means I set a higher low stock number for these two categories than the rest. I did this because all the other functions can reference this low stock number if they need to. low_general was treated as a generic number and not used anywhere else but setting the threshold.  
+
+**Main Assumption**    
+My main assumption is the low stock number set per category. I set it higher than the other categories based on Priyas needs. I also assumed that the rest of the items in the category is just as important as say Priyas stated gloves and guaze. Medication was set at a higher number than equipment but less than PPE and wound care because I made the assumption that we just need more of what Priya says is important and there are medication alternatives (Morphine to a less or stronger alternative).  
+
+**Search Approach with it's Big-O**  
+My find_item function performs a direct lookup using .get(), after cleaning the name which runs at an average O(1) time. This is going to be the case even if the list grows 10 times from say 430 to 4300.
+
 
 ## How to run it  
 1. Move to the folder containing the python file
@@ -69,7 +78,11 @@ python3 inventory.py
 You can also press the play button on the top right corner on VScode !
 
 ## Reflection
-
+| Learned or Improve | Explanation |
+| --- | --- |
+|
+- I learned that dict lookups are better in general for lookups and grabbing names for key value pairs, even though I know the benefits to both a list and a dict, I think dict takes the cake most of the time
+- 
 
 ### 1. Start in a new folder
 
