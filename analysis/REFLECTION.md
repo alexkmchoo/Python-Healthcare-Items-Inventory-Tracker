@@ -38,15 +38,24 @@ My items live in a dict keyed by name. 'find_item' looks up an item using .get()
 
 ## AI-assisted edge-case discovery
 
-> **Instructions (delete before your final push):** your data file has
-> more edge cases than the 3 you need, and real business data has
-> problems nobody planted on purpose. In 1-2 sentences each: what prompt
-> would you give an AI assistant to help you think of more kinds of bad
-> or unexpected input than you found by hand? How would you check its
-> suggestions before trusting them? Name a specific check, not "I'd be
-> careful."
+One of two ways  
+**First:**  
+Here is my code [paste code]. Here is the errors that I've tested it on and these are results of the errors it catches [list/paste results]. List unexpected input, datatypes, and more that could break the code 
 
-_TODO_
+**Check** :  
+Test each result the AI gives you. Say it gives you a integer string check. You write a test code that includes that check. You can also combine by testing multiple catches AI gives you by with multiple errors by putting them in a list like
+```python
+test = ["Search, Surgical Masks, 90, PPE","ADD, Surgical Masks, 7 million, PPE"]
+```
+You then call your function on the new list you made to test multiple inputs. In this case we'd be checking for uppercase for the commands, wrong field count, and string formatted quantity.  
+
+**Second:**  
+Here is my dataset [paste dataset]. Here is the code I made already [paste code]. These are some errors I've counted by hand. List unexpected input, datatypes, and more that could break the code.  
+
+**Check** :  
+You would check it the same way, but this AI prompt gives it access to your datafile and it can catch all the bad inputs in your specific dataset rather than guessing common bad inputs.
+
+
 
 ## One real AI prompt, checked
 
