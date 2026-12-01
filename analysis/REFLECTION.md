@@ -158,4 +158,5 @@ This is the reflection for the above and beyond section
 | 23 | for i in range(len(students) - 1): | There is a - 1 here| Removed the -1 , we can also just loop it | It causes an off-by-one error |
 | 35 | passing = student | This sets passing to student | passing.append(student) | I put the student onject into the passing list we created, instead of overwriting it |
 
-## Preview Pandas
+## Preview Pandas  
+Pandas gave an output of the total per category, whereas my code did the total per item name. In the pandas code it only deals with ADD commands (df[df["command"] == "ADD"]), meaning although it does catch the errors like string quantities (assuming through errors="coerce"), our totals could never be the same and it doens't catch all the errors and the rest disappears unlike my code.
