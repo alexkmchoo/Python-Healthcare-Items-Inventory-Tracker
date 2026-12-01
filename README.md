@@ -72,5 +72,7 @@ You can also press the play button on the top right corner on VScode !
 | Learned | I learned that dict lookups are better in general for lookups and grabbing names for key value pairs, even though I know the benefits to both a list and a dict, I think dict takes the cake most of the time |
 | Learned | Clearer messages help a lot. I have make the reasoning as precise as possible. Something simple such as changing "Can't because it'll be negative" to " This can't be removed because if we remove any further it will be negative" |
 | Learned | If you make a longer test for edge cases, it can really tell you what you can add to your code to catch more/multiple errors or see which ones slip |
-| Improve | I would make a collection of all skips in a log and save it as a JSON so Priya can directly look at all items it skipped in a dataset format for easy reading |
+| Improve | I would make a collection of all skips in a log and save it as a JSON so Priya can directly look at all items it skipped in a dataset format for easy reading |  
 
+
+**Here is my full reflection:**  [Reflection](https://github.com/alexkmchoo/Python-Healthcare-Items-Inventory-Tracker/blob/main/analysis/REFLECTION.md)
