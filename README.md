@@ -1,5 +1,3 @@
-# Programming Fundamentals Project: Inventory Tracker
-
 # Health Clinic Inventory Tracker
 A python inventory tracker built for Priya who needs to track stock levels, indenfiy which items are low stock and catch invalid log lines
 
