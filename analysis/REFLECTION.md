@@ -3,9 +3,9 @@
 ## Assumptions (Question, Assumption, Risk)
 
 1. Assumption 1
-   - **Question:** : What is considered a good low stock number?
-   - **Assumption:** : I assume it is 20 for PPE and wound care and 15 for medicine and 10 for equipment.
-   - **Risk:** : I risk wrong calculation, I risk running out of equipment sooner if these low stock numbers are too low.
+   - **Question:** : What is considered a good low stock number/ should it be per item or per category?
+   - **Assumption:** : I assume it is 20 for PPE and wound care and 15 for medicine and 10 for equipment. I also assume it's per category because if they run out of masks as well                        that might also be an issue and not just the gloves
+   - **Risk:** : I risk wrong calculation, I risk running out of equipment sooner if these low stock numbers are too low. I also risk setting not as important items as low stock                   on the same scale as those Priya explicitly said were important like gloves and gauze pads
 2. Assumption 2
    - **Question:** : How many people are coming in that leads us to add or remove an amount for certain items?
    - **Assumption:** : I assume that its a calculated decision and there is predictable data to back this decision making. 
