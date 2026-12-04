@@ -266,10 +266,19 @@ print("Total lines: ",len(lines))
 print_summary(items)
 export_to_json(items)
 print("-------------------- In stock summary --------------------")
+total = {}
 for item in items.values():
     # for every item, we are going to print it's value (quantity)
     print(item)
     # print the summary for each item
+    if item.category not in total:
+        #if the category is not in the new dict we made
+        total[item.category] = 0
+        # the total of the item.category is 0
+    total[item.category] += 1
+    #otherwise add 1 to the total
+for category, total in total.items():
+    print(f"total number of {category} is {total}")
 print("Low stock items grouped by category:")
 low_stock = low_stock_finder(items)
 for category, name in low_stock.items():
