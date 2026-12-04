@@ -3,13 +3,13 @@
 ## Assumptions (Question, Assumption, Risk)
 
 1. Assumption 1
-   - **Question:** : What do the empty lines in the datafile mean?
-   - **Assumption:** : I assume they are for spacing because there is no delimiter seperating blank values
-   - **Risk:** : I risk wrong calcuation if the lines meant something, so I would ask Priya whether these lines mean anything or not.
+   - **Question:** : What is considered a good low stock number/ should it be per item or per category?
+   - **Assumption:** : I assume it is 20 for PPE and wound care and 15 for medicine and 10 for equipment. I also assume it's per category because if they run out of masks as well                        that might also be an issue and not just the gloves
+   - **Risk:** : I risk wrong calculation, I risk running out of equipment sooner if these low stock numbers are too low. I also risk setting not as important items as low stock                   on the same scale as those Priya explicitly said were important like gloves and gauze pads
 2. Assumption 2
-   - **Question:** : What happens if the remove command asks to remove more than what we actually have in stock?
-   - **Assumption:** : I remove the transaction as a whole so we aren't left with any negative numbers
-   - **Risk:** : The data entry might be right, but the stock count might be wrong or vice versa.
+   - **Question:** : How many people are coming in that leads us to add or remove an amount for certain items?
+   - **Assumption:** : I assume that its a calculated decision and there is predictable data to back this decision making. 
+   - **Risk:** : If anything changes for any reason, say covid, where a lot of people are coming in, relying on such historical datas could cause a loss due to understocking.
 
 ## The 3+ edge cases you found and handled
 
